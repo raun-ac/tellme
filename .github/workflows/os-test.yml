@@ -1,0 +1,40 @@
+name: Cross-OS Test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            binary: tellme
+          - os: windows-latest
+            binary: tellme.exe
+          - os: macos-latest
+            binary: tellme
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Vet and test
+        run: |
+          go vet ./...
+          go test -v ./...
+
+      - name: Build and smoke test
+        shell: bash
+        run: |
+          go build -o "${{ matrix.binary }}" .
+          printf "hello world\n" > sample.txt
+          ./"${{ matrix.binary }}" sample.txt
