@@ -50,8 +50,8 @@ Size (in bytes) :  92954
 - [ ] Add (-nc) flag to print the newline counts
 - [ ] Add (-L) flag to print the maximum display width
 - [ ] Add (-wc) flag to print the word counts
-- [ ] Adding (--help) to display a wc like man page in the terminal and exit
-- [ ] Adding (--version) to output version information and exit
+- [ ] Add (--help) to display a wc like man page in the terminal and exit
+- [ ] Add (--version) to output version information and exit
 
 ## License
 
