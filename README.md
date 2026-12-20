@@ -45,7 +45,13 @@ Size (in bytes) :  92954
 
 ## Roadmap
 
-will update soon
+- [ ] Add (-bc) flag to print the byte counts
+- [ ] Add (-cc) flag to print the character counts
+- [ ] Add (-nc) flag to print the newline counts
+- [ ] Add (-L) flag to print the maximum display width
+- [ ] Add (-wc) flag to print the word counts
+- [ ] Adding (--help) to display a wc like man page in the terminal and exit
+- [ ] Adding (--version) to output version information and exit
 
 ## License
 
