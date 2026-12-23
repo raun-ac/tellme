@@ -33,7 +33,7 @@ GOBIN="$HOME/.local/bin" go install github.com/raun-ac/tellme@latest
 
 ## Usage/Examples
 
-Pass a .txt (or any) file as an argument
+Pass a .txt file as an argument
 ```bash
 tellme timetable.txt
 ```
