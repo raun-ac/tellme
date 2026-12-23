@@ -3,7 +3,7 @@
 
 • building my own unix `wc` tool from scratch in Go
 
-• currently, it just tells the size of the file (in bytes), but soon it will mimic the exact core behaviour of the `wc` tool
+• At this stage, it only prints bytes(-c) and characters(-m) of a txt file
 
 
 
@@ -40,7 +40,7 @@ tellme timetable.txt
 Output:
 
 ```text
-Size (in bytes) :  92954
+45677 45600 timetable.txt
 ```
 
 ## Roadmap
