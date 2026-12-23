@@ -7,3 +7,7 @@
 
 #binary executable
 /tellme
+
+
+#the directory in which i test many functions related to this project
+/testing

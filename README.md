@@ -35,7 +35,7 @@ GOBIN="$HOME/.local/bin" go install github.com/raun-ac/tellme@latest
 
 Pass a .txt (or any) file as an argument
 ```bash
-tellme timetable.jpeg
+tellme timetable.txt
 ```
 Output:
 
@@ -45,8 +45,8 @@ Size (in bytes) :  92954
 
 ## Roadmap
 
-- [ ] Add (-bc) flag to print the byte counts
-- [ ] Add (-cc) flag to print the character counts
+- [x] Added (-c) flag to print the byte counts
+- [x] Added (-m) flag to print the character counts
 - [ ] Add (-nc) flag to print the newline counts
 - [ ] Add (-L) flag to print the maximum display width
 - [ ] Add (-wc) flag to print the word counts
