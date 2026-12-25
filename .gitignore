@@ -11,3 +11,7 @@
 
 #the directory in which i test many functions related to this project
 /testing
+
+
+#this directory is used for benchmarking
+/benchmarking
