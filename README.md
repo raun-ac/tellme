@@ -1,13 +1,9 @@
 
 # tellme
 
-- building my own unix `wc` tool from scratch in Go
+- a fast, zero dependency unix `wc` clone written in pure Go's standard library
 
-- At this stage, it only prints bytes(-c) and characters(-m) of a txt file
-
-- Performance and accuracy wise, it is at par (and sometimes exceed) with the wc tool
-
-- Use it for a pure ascii, utf-8/multibyte, small(wc wins here), large or very large text files and see it yourself, i will be adding a   performance benchmark soon
+- supports `-c` and `-m` flags
 
 
 
