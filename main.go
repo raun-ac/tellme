@@ -5,11 +5,13 @@ import (
 	"os"
 	"unicode/utf8"
 	"flag"
+	"bytes"
 )
 
 
 var byte_count int64 = 0
 var char_count int64 = 0
+var newline_count int64 = 0
 
 // calculates bytes of the file
 func calc_byte_cnt(filebc string) {
@@ -124,8 +126,73 @@ func calc_char_cnt(filecc string) {
 	}
 
 	char_count = char_cnt
+}
+
+func calc_newline_cnt(filecc string) {
+
+	var newline_cnt int64 = 0
+
+	file, err := os.Open(filecc)
+	if (err != nil) {
+		fmt.Println("function failed while performing os.Open()")
+	}
 
 
+	defer file.Close()
+
+	// finding the byte count of the file
+	info, err := os.Stat(filecc)
+	if (err != nil) {
+		fmt.Println("function failed while performing os.Stat()")
+	}
+
+	byte_count := info.Size()
+
+	if (byte_count == 0) {
+		return
+	}
+
+	// using 32 KB buffer
+	loop_cnt := (byte_count / 32000)
+	//last buffer size to read after the loop iteration ends
+	last_buff := (byte_count % 32000)
+
+
+	buffer := make([]byte, 32000)
+	newline := []byte{'\n'}
+	var buffer_cnt int64 = 0
+
+	for i := int64(1); i <= int64(loop_cnt); i++ {
+
+		_, err := file.Read(buffer)
+		if (err != nil) {
+			fmt.Println("failed while performing file.Read(buffer)")
+		}
+
+		buffer_cnt = int64(bytes.Count(buffer, newline))
+		newline_cnt += buffer_cnt
+		buffer_cnt = 0
+	}
+
+	buffer_cnt = 0
+
+
+	if (last_buff > 0) {
+
+		buffer := make([]byte, last_buff)
+
+		_, err := file.Read(buffer)
+		if (err != nil) {
+			fmt.Println("failed while reading the last buffer")
+		}
+
+		buffer_cnt = int64(bytes.Count(buffer, newline))
+		newline_cnt += buffer_cnt
+
+
+	}
+
+	newline_count = newline_cnt
 }
 
 
@@ -133,6 +200,7 @@ func main() {
 
 	bytesFlag := flag.Bool("c", false, "Count bytes")
     charsFlag := flag.Bool("m", false, "Count characters")
+	newlineFlag := flag.Bool("l", false, "Count newline")
 
 	flag.Parse()
 
@@ -153,11 +221,16 @@ func main() {
     case *charsFlag:
         calc_char_cnt(filename)
 		fmt.Println(char_count,filename)
+	
+	case *newlineFlag:
+		calc_newline_cnt(filename)
+		fmt.Println(newline_count,filename)
 
     default:
         calc_byte_cnt(filename)
 		calc_char_cnt(filename)
-		fmt.Println(byte_count,char_count,filename)
+		calc_newline_cnt(filename)
+		fmt.Println(byte_count,char_count,newline_count,filename)
     }
 }
 
