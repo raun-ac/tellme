@@ -11,7 +11,7 @@ import (
 var byte_count int64 = 0
 var char_count int64 = 0
 
-// function which calculates bytes of the file
+// calculates bytes of the file
 func calc_byte_cnt(filebc string) {
 
 	info, err := os.Stat(filebc)
@@ -23,55 +23,108 @@ func calc_byte_cnt(filebc string) {
 }
 
 
-//function which calculates character in the file
+// calculates character in the file
 func calc_char_cnt(filecc string) {
+
 
 	var char_cnt int64 = 0
 
-	//  file handling
 	file, err := os.Open(filecc)
 	if (err != nil) {
-		fmt.Println("Something is broken. Try running this program again.")
+		fmt.Println("calc_char_cnt function failed while performing os.Open()")
 	}
 
-	defer file.Close()
 
+	defer file.Close()
+	
+	
 	// finding the byte count of the file
 	info, err := os.Stat(filecc)
 	if (err != nil) {
-		fmt.Println("Something broke inside the calc_char_cnt function of this program. Contact the developer.")
+		fmt.Println("calc_char_cnt failed while performing os.Stat()")
 	}
 
 	byte_count := info.Size()
 
+	if (byte_count == 0) {
+		return
+	}
 
-	// processing 32 KB at a time of a file
+
+	// using 32 KB buffer
 	loop_cnt := (byte_count / 32000)
 	//last buffer size to read after the loop iteration ends
 	last_buff := (byte_count % 32000)
 	buffer_char_cnt := 0
 
+
+	buffer := make([]byte, 32000)
+
+
+
 	for i := 1; i <= int(loop_cnt); i++ {
 
-		buffer := make([]byte, 32000)
+		//buffer := make([]byte, 32000)
 
 		n, err := file.Read(buffer)
 		if (err != nil) {
-			fmt.Println("Something is broken. Try running this program again.")
+			fmt.Println("calc_char_cnt failed while file.Read()")
 		}
 
-		buffer_char_cnt = utf8.RuneCountInString(string(buffer[:n]))
+		buffer_char_cnt = utf8.RuneCount(buffer[:n])
+
+		for k := 0; k <= 2; k++ {
+			if ((utf8.RuneStart(buffer[k]))) {
+				break
+			} else {
+				buffer_char_cnt--
+			}
+		}
+
+
+		for j := 1; j <= 3 && j <= n; j++ {
+			if ((utf8.RuneStart(buffer[n-j]))) {
+
+				idx := n-j
+				if (!(utf8.FullRune(buffer[idx:n]))) {
+					buffer_char_cnt = buffer_char_cnt - (j-1)
+				}
+
+				break
+			}
+		}
+
+		
+
 		char_cnt += int64(buffer_char_cnt)
 		buffer_char_cnt = 0
 	}
 
-	buffer := make([]byte, last_buff)
+	if (last_buff > 0) {
 
-	n, err := file.Read(buffer)
+		buffer := make([]byte, last_buff)
 
-	char_cnt += int64(utf8.RuneCountInString(string(buffer[:n])))
+		n, err := file.Read(buffer)
+		if (err != nil) {
+			fmt.Println("Last buffer not read properly")
+		}
+
+		char_cnt += int64(utf8.RuneCount(buffer[:n]))
+
+		for x := 0; x <= 2 && x < n; x++ {
+			
+			if ((utf8.RuneStart(buffer[x]))) {
+				break
+			} else {
+				char_cnt--
+			}
+
+		}
+		
+	}
 
 	char_count = char_cnt
+
 
 }
 
