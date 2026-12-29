@@ -48,7 +48,6 @@ Output:
 - [x] Added (-c) flag to print the byte counts
 - [x] Added (-m) flag to print the character counts
 - [x] Added (-l) flag to print the newline counts
-- [ ] Add (-L) flag to print the maximum display width
 - [ ] Add (-wc) flag to print the word counts
 - [ ] Add (--help) to display a wc like man page in the terminal and exit
 - [ ] Add (--version) to output version information and exit
