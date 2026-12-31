@@ -9,7 +9,7 @@
 
 - supports `-c`, `-m`, `-l` and `-w` flags
 
-- doesn't have piped stdin support yet
+- currently supports file arguments only, stdin support is not implemented yet
 
 
 
