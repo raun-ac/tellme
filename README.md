@@ -3,7 +3,7 @@
 
 - a zero dependency, streaming `wc` written in pure Go's standard library
 
-- uses 32kb buffer, ~6.7 mb peak RSS at any file size
+- uses 32kb buffer, ~7 mb peak RSS at any file size
 
 - 2-6x faster than `wc -m`
 
