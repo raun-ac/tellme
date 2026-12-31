@@ -49,6 +49,7 @@ Output:
 - [x] Added (-m) flag to print the character counts
 - [x] Added (-l) flag to print the newline counts
 - [ ] Add (-w) flag to print the word counts
+- [ ] Add piped stdin support for (-m), (-l), (-w) flags
 - [ ] Add (--help) to display a wc like man page in the terminal and exit
 - [ ] Add (--version) to output version information and exit
 
