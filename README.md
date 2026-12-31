@@ -3,7 +3,9 @@
 
 - a fast, zero dependency unix `wc` clone written in pure Go's standard library
 
-- supports `-c`, `-m` and `-l` flags
+- supports `-c`, `-m`, `-l` and `-w` flags
+
+- doesn't have piped stdin support yet
 
 
 
