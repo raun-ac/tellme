@@ -16,7 +16,7 @@
 
 ## Installation
 
-make sure Go is installed on your machine
+Requires Go 1.22+
 
 1. if `$(go env GOPATH)/bin` is already in your `PATH`:
 
