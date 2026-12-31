@@ -1,7 +1,11 @@
 
 # tellme
 
-- a fast, zero dependency unix `wc` clone written in pure Go's standard library
+- a zero dependency, streaming `wc` written in pure Go's standard library
+
+- uses 32kb buffer, ~6.7 mb peak RSS at any file size
+
+- 2-6x faster than `wc -m`
 
 - supports `-c`, `-m`, `-l` and `-w` flags
 
