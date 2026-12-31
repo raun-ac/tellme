@@ -6,12 +6,14 @@ import (
 	"unicode/utf8"
 	"flag"
 	"bytes"
+	"unicode"
 )
 
 
 var byte_count int64 = 0
 var char_count int64 = 0
 var newline_count int64 = 0
+var word_count int64 = 0
 
 // calculates bytes of the file
 func calc_byte_cnt(filebc string) {
@@ -49,6 +51,7 @@ func calc_char_cnt(filecc string) {
 	byte_count := info.Size()
 
 	if (byte_count == 0) {
+		char_count = 0
 		return
 	}
 
@@ -149,6 +152,7 @@ func calc_newline_cnt(filecc string) {
 	byte_count := info.Size()
 
 	if (byte_count == 0) {
+		newline_count = 0
 		return
 	}
 
@@ -196,11 +200,124 @@ func calc_newline_cnt(filecc string) {
 }
 
 
+//calculates words in a text file
+func calc_word_cnt(filecc string) {
+
+	var word_cnt int64 = 0
+
+	file, err := os.Open(filecc)
+	if (err != nil) {
+		fmt.Println("function failed while performing os.Open()")
+	}
+
+
+	defer file.Close()
+
+	// finding the byte count of the file
+	info, err := os.Stat(filecc)
+	if (err != nil) {
+		fmt.Println("function failed while performing os.Stat()")
+	}
+
+	byte_count := info.Size()
+
+	if (byte_count == 0) {
+		word_count = 0
+		return
+	}
+
+	// using 32 KB buffer
+	loop_cnt := (byte_count / 32000)
+	//last buffer size to read after the loop iteration ends
+	last_buff := (byte_count % 32000)
+
+
+	buffer := make([]byte, 32003)
+	var buffer_cnt int64 = 0
+	inWord := false
+	leftover := 0
+
+	for i := int64(1); i <= int64(loop_cnt); i++ {
+
+		n, err := file.Read(buffer[leftover : leftover+32000])
+		if err != nil {
+			fmt.Println("failed while performing file.Read(buffer)")
+		}
+
+		total := leftover + n 
+		limit := total        
+		if i < loop_cnt || last_buff > 0 { 
+			for b := 1; b <= 3 && b <= total; b++ {
+				if utf8.RuneStart(buffer[total-b]) {
+					if !utf8.FullRune(buffer[total-b : total]) {
+						limit = total - b
+					}
+					break
+				}
+			}
+		}
+
+		for j := 0; j < limit; {
+			r, size := utf8.DecodeRune(buffer[j:limit])
+			if !unicode.IsSpace(r) {                   
+				inWord = true
+			} else {
+				if inWord {
+					buffer_cnt++
+				}
+				inWord = false
+			}
+			j += size
+		}
+
+		leftover = total - limit
+		if leftover > 0 {
+			copy(buffer, buffer[limit:total])
+		}
+
+		word_cnt += buffer_cnt
+		buffer_cnt = 0
+	}
+
+	buffer_cnt = 0
+
+
+	if last_buff > 0 {
+
+		n, err := file.Read(buffer[leftover : leftover+int(last_buff)])
+		if err != nil {
+			fmt.Println("failed while reading the last buffer")
+		}
+
+		total := leftover + n 
+		for k := 0; k < total; { 
+			r, size := utf8.DecodeRune(buffer[k:total])
+			if !unicode.IsSpace(r) {                   
+				inWord = true
+			} else {
+				if inWord {
+					word_cnt++
+				}
+				inWord = false
+			}
+			k += size 
+		}
+	}
+
+	if (inWord) {
+		word_cnt++
+	}
+
+	word_count = word_cnt
+}
+
+
 func main() {
 
 	bytesFlag := flag.Bool("c", false, "Count bytes")
     charsFlag := flag.Bool("m", false, "Count characters")
 	newlineFlag := flag.Bool("l", false, "Count newline")
+	wordFlag := flag.Bool("w", false, "Count words")
 
 	flag.Parse()
 
@@ -226,11 +343,15 @@ func main() {
 		calc_newline_cnt(filename)
 		fmt.Println(newline_count,filename)
 
+	case *wordFlag:
+		calc_word_cnt(filename)
+		fmt.Println(word_count,filename)
+
     default:
-        calc_byte_cnt(filename)
-		calc_char_cnt(filename)
 		calc_newline_cnt(filename)
-		fmt.Println(byte_count,char_count,newline_count,filename)
+		calc_word_cnt(filename)
+		calc_byte_cnt(filename)
+		fmt.Println(newline_count,word_count,byte_count,filename)
     }
 }
 
